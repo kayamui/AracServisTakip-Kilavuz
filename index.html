@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Araç Kontrol Birimi — merkez ve saha personeli için adım adım kullanım kılavuzu">
+<title>Araç Kontrol Birimi — Kullanım Kılavuzu</title>
+<style>
+    /* Minimal reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    :root {
+        --brand-red: #B02A31;
+        --brand-red-soft: #F3E4E5;
+        --navy: #1F3A5F;
+        --navy-soft: #E7EDF3;
+        --cream: #FBFAF6;
+        --ink: #201E1C;
+        --ink-mid: #4A4844;
+        --muted: #85817C;
+        --border: #E1DDD5;
+        --border-soft: #F1EDE5;
+        --success: #2F6E4A;
+        --success-soft: #DFEEE5;
+        --warning: #A8720C;
+        --warning-soft: #FBEED0;
+        --info: #205D80;
+        --info-soft: #DDEAF3;
+        --taslak: #6B7280;
+        --incelemede: #B8860B;
+        --onayladi: #205D80;
+        --tamamlandi: #2F6E4A;
+        --iptal: #B02A31;
+    }
+    :root[data-theme="dark"] {
+        --brand-red: #E56A70; --brand-red-soft: #4A2224;
+        --navy: #7EA8CE; --navy-soft: #23324A;
+        --cream: #17151A;
+        --ink: #ECE8E0;
+        --ink-mid: #C6C0B4;
+        --muted: #8B857A;
+        --border: #302E2A;
+        --border-soft: #232120;
+        --success: #7BB394;
+        --success-soft: #223328;
+        --warning: #DEB05B;
+        --warning-soft: #3A2F16;
+        --info: #7EA8CE;
+        --info-soft: #1E2E3D;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --brand-red: #E56A70; --brand-red-soft: #4A2224;
+            --navy: #7EA8CE; --navy-soft: #23324A;
+            --cream: #17151A;
+            --ink: #ECE8E0;
+            --ink-mid: #C6C0B4;
+            --muted: #8B857A;
+            --border: #302E2A;
+            --border-soft: #232120;
+            --success: #7BB394;
+            --success-soft: #223328;
+            --warning: #DEB05B;
+            --warning-soft: #3A2F16;
+            --info: #7EA8CE;
+            --info-soft: #1E2E3D;
+        }
+    }
+    :root[data-theme="light"] {
+        --brand-red: #B02A31; --brand-red-soft: #F3E4E5;
+        --navy: #1F3A5F; --navy-soft: #E7EDF3;
+        --cream: #FBFAF6;
+        --ink: #201E1C;
+        --ink-mid: #4A4844;
+        --muted: #85817C;
+        --border: #E1DDD5;
+        --border-soft: #F1EDE5;
+        --success: #2F6E4A; --success-soft: #DFEEE5;
+        --warning: #A8720C; --warning-soft: #FBEED0;
+        --info: #205D80; --info-soft: #DDEAF3;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--cream); }
+    body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 48px;
+    }
+
+    /* Tipografi */
+    h1, h2, h3, h4 { font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif; color: var(--ink); text-wrap: balance; margin: 0; }
+    h1 { font-size: 2.4rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+    h2 { font-size: 1.7rem; margin-top: 0; line-height: 1.15; font-weight: 600; }
+    h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; font-weight: 600; color: var(--navy); }
+    h4 { font-size: 1.02rem; margin: 1.1rem 0 0.35rem; font-weight: 600; color: var(--ink-mid); }
+    p { margin: 0 0 0.9em; color: var(--ink-mid); max-width: 68ch; }
+    strong { color: var(--ink); font-weight: 600; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 600; color: var(--brand-red); font-family: -apple-system, "Segoe UI", sans-serif; }
+    .lede { font-size: 1.05rem; color: var(--ink-mid); max-width: 62ch; }
+
+    /* Kapak */
+    .cover {
+        min-height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 32px 0;
+    }
+    .cover-top { display: flex; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid var(--brand-red); }
+    .cover-crest {
+        width: 68px; height: 68px; border-radius: 50%;
+        background: var(--brand-red);
+        color: white; display: grid; place-items: center;
+        font-family: Georgia, serif; font-weight: 700; font-size: 1.35rem;
+        letter-spacing: -0.02em;
+    }
+    .cover-org { display: flex; flex-direction: column; }
+    .cover-org .top { font-family: Georgia, serif; font-size: 0.85rem; color: var(--ink-mid); letter-spacing: 0.02em; }
+    .cover-org .bot { font-family: Georgia, serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.005em; }
+    .cover-center { display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+    .cover-center h1 { font-size: 3.2rem; letter-spacing: -0.015em; line-height: 1.05; }
+    .cover-center .subtitle { font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 1.4rem; margin-top: 0.6rem; }
+    .cover-center .divider { width: 60px; height: 3px; background: var(--brand-red); margin: 1.6rem 0; }
+    .cover-center .roles { display: flex; gap: 8px; margin-top: 2rem; }
+    .cover-center .role-tag {
+        padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px;
+        font-size: 0.82rem; color: var(--ink-mid);
+        font-variant-numeric: tabular-nums;
+    }
+    .cover-bottom {
+        display: flex; justify-content: space-between; align-items: end;
+        padding-top: 24px; border-top: 1px solid var(--border);
+        font-size: 0.85rem; color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+    .cover-bottom .meta { display: flex; flex-direction: column; gap: 2px; }
+    .cover-bottom .meta strong { color: var(--ink-mid); }
+    .cover-bottom .version { text-align: right; font-family: Georgia, serif; font-style: italic; }
+
+    /* Section */
+    section { padding: 44px 0 20px; }
+    section + section { border-top: 1px solid var(--border-soft); }
+    .section-head { margin-bottom: 24px; }
+    .section-num {
+        font-family: Georgia, serif; font-weight: 700; color: var(--brand-red);
+        font-size: 0.9rem; font-variant-numeric: tabular-nums;
+        display: inline-block; margin-right: 8px;
+    }
+
+    /* İçindekiler */
+    .toc-list { list-style: none; padding: 0; margin: 1.2rem 0; }
+    .toc-list li {
+        display: grid; grid-template-columns: 32px 1fr auto;
+        align-items: baseline; gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px dotted var(--border);
+        font-variant-numeric: tabular-nums;
+    }
+    .toc-list li .num { font-family: Georgia, serif; color: var(--brand-red); font-weight: 600; font-size: 0.9rem; }
+    .toc-list li .title { color: var(--ink); }
+    .toc-list li .page { color: var(--muted); font-size: 0.85rem; }
+
+    /* Info boxes */
+    .callout {
+        border-left: 3px solid var(--info);
+        background: var(--info-soft);
+        padding: 14px 18px;
+        margin: 1.4rem 0;
+        border-radius: 0 6px 6px 0;
+    }
+    .callout.warning { border-color: var(--warning); background: var(--warning-soft); }
+    .callout.danger { border-color: var(--brand-red); background: var(--brand-red-soft); }
+    .callout.tip { border-color: var(--success); background: var(--success-soft); }
+    .callout h4 { margin: 0 0 4px; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--info); }
+    .callout.warning h4 { color: var(--warning); }
+    .callout.danger h4 { color: var(--brand-red); }
+    .callout.tip h4 { color: var(--success); }
+    .callout p { margin: 0; color: var(--ink); font-size: 0.94rem; }
+
+    /* Step list */
+    .steps { counter-reset: step; padding: 0; margin: 1.2rem 0; list-style: none; }
+    .steps > li {
+        counter-increment: step;
+        display: grid; grid-template-columns: 34px 1fr; gap: 16px;
+        padding: 12px 0 12px;
+        border-bottom: 1px solid var(--border-soft);
+    }
+    .steps > li::before {
+        content: counter(step, decimal-leading-zero);
+        font-family: Georgia, serif; font-variant-numeric: tabular-nums;
+        color: var(--brand-red); font-weight: 700; font-size: 0.95rem;
+        padding-top: 2px;
+    }
+    .steps > li:last-child { border-bottom: none; }
+    .steps > li strong { color: var(--ink); }
+    .steps p { margin: 4px 0 0; }
+    .steps ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink-mid); font-size: 0.94rem; }
+    .steps ul li { margin: 3px 0; }
+
+    /* UI mockups: gerçek arayüz taklidi */
+    figure { margin: 1.5rem 0 2rem; }
+    figcaption {
+        font-size: 0.83rem; color: var(--muted); text-align: center;
+        margin-top: 8px; font-style: italic;
+        font-family: Georgia, serif;
+    }
+
+    .mockup {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #FFFFFF;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        font-size: 0.82rem;
+    }
+    :root[data-theme="dark"] .mockup, .mockup.dark-adaptive { background: #FBFAF6; color: #201E1C; }
+    @media (prefers-color-scheme: dark) { .mockup { background: #FBFAF6; color: #201E1C; } }
+
+    .mockup-header {
+        background: linear-gradient(180deg, #0d6efd, #0a58ca); color: white;
+        padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;
+        font-size: 0.78rem;
+    }
+    .mockup-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .mockup-header .back-btn {
+        background: rgba(255,255,255,0.18); border: none; color: white;
+        padding: 3px 10px; border-radius: 5px; font-size: 0.72rem;
+    }
+    .mockup-body { padding: 14px 18px; background: #F5F7FB; min-height: 60px; color: #201E1C; }
+    .mock-card { background: white; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .mock-card-title { font-weight: 600; font-size: 0.88rem; color: #201E1C; margin-bottom: 4px; }
+    .mock-btn {
+        display: inline-block; padding: 4px 10px; border-radius: 4px;
+        font-size: 0.72rem; font-weight: 500;
+    }
+    .mock-btn-primary { background: #0d6efd; color: white; }
+    .mock-btn-warning { background: #ffc107; color: #202020; }
+    .mock-btn-success { background: #198754; color: white; }
+    .mock-btn-danger { background: #dc3545; color: white; }
+    .mock-btn-outline { background: white; border: 1px solid #ced4da; color: #495057; }
+
+    .mock-badge {
+        display: inline-block; padding: 2px 8px; border-radius: 4px;
+        font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .badge-taslak { background: #E5E7EB; color: #374151; }
+    .badge-inceleme { background: #FEF3C7; color: #92400E; }
+    .badge-onaylandi { background: #DBEAFE; color: #1E40AF; }
+    .badge-tamamlandi { background: #D1FAE5; color: #065F46; }
+    .badge-iptal { background: #FEE2E2; color: #991B1B; }
+
+    .mock-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .mock-table th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #E5E7EB; color: #6B7280; font-weight: 600; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.04em; }
+    .mock-table td { padding: 8px; border-bottom: 1px solid #F3F4F6; }
+    .mock-table tr:last-child td { border-bottom: none; }
+
+    .mock-tabs { display: flex; border-bottom: 2px solid #E5E7EB; margin-bottom: 12px; }
+    .mock-tab {
+        padding: 8px 14px; font-size: 0.78rem; color: #6B7280;
+        border-bottom: 2px solid transparent; margin-bottom: -2px;
+        display: flex; align-items: center; gap: 6px;
+    }
+    .mock-tab .num { background: #202020; color: white; border-radius: 50%; width: 18px; height: 18px; display: inline-grid; place-items: center; font-size: 0.66rem; }
+    .mock-tab.active { color: #0d6efd; border-bottom-color: #0d6efd; font-weight: 600; }
+
+    .mock-sidebar-row {
+        display: grid; grid-template-columns: 190px 1fr; gap: 0;
+        min-height: 260px;
+    }
+    .mock-sidebar {
+        background: linear-gradient(180deg, #1a1e2c, #262d40);
+        color: #C6C7D0; padding: 14px 0; font-size: 0.78rem;
+    }
+    .mock-sidebar .logo { padding: 4px 16px 14px; border-bottom: 1px solid #34394D; font-weight: 700; color: white; letter-spacing: 0.03em; font-size: 0.85rem; }
+    .mock-sidebar .item { padding: 6px 16px; display: flex; align-items: center; gap: 8px; color: #B4B7C4; }
+    .mock-sidebar .item.active { background: #C41E3A; color: white; font-weight: 500; }
+    .mock-sidebar .item.sub { padding-left: 32px; font-size: 0.75rem; }
+    .mock-sidebar .group-label { padding: 12px 16px 4px; color: #6E7180; text-transform: uppercase; font-size: 0.63rem; letter-spacing: 0.08em; }
+
+    /* Chip / atanmış cihaz kartı */
+    .mock-chip {
+        border-radius: 6px; padding: 8px 12px;
+        background: #D1FAE5; border-left: 4px solid #059669;
+        font-size: 0.78rem;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .mock-chip-empty { background: #FEF3C7; border-left-color: #D97706; }
+    .mock-chip strong { color: #065F46; }
+    .mock-chip-empty strong { color: #92400E; }
+    .mock-chip code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 3px; font-size: 0.72rem; }
+
+    /* Rol karşılaştırma */
+    .role-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 1.6rem 0; }
+    .role-card {
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    :root[data-theme="dark"] .role-card, @media (prefers-color-scheme: dark) { }
+    @media (prefers-color-scheme: dark) { .role-card { background: #1D1B18; } }
+    .role-card .role-header {
+        padding: 14px 18px; border-bottom: 1px solid var(--border);
+    }
+    .role-card.merkez .role-header { background: linear-gradient(180deg, var(--navy-soft), transparent); }
+    .role-card.saha .role-header { background: linear-gradient(180deg, var(--brand-red-soft), transparent); }
+    .role-card .role-header h3 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+    .role-card.merkez .role-header h3 { color: var(--navy); }
+    .role-card.saha .role-header h3 { color: var(--brand-red); }
+    .role-card .role-header .sub { font-size: 0.82rem; color: var(--muted); font-style: italic; font-family: Georgia, serif; }
+    .role-card ul { margin: 0; padding: 14px 18px 14px 32px; font-size: 0.9rem; color: var(--ink-mid); }
+    .role-card ul li { margin: 4px 0; }
+
+    /* Akış diyagramı */
+    .flow-diagram {
+        margin: 1.4rem 0;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px 24px;
+    }
+    @media (prefers-color-scheme: dark) { .flow-diagram { background: #1D1B18; } }
+    .flow-row {
+        display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px;
+        align-items: center; margin: 12px 0;
+        font-size: 0.82rem;
+    }
+    .flow-step {
+        border: 1.5px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        text-align: center;
+        background: var(--cream);
+    }
+    .flow-step.start { border-color: var(--muted); }
+    .flow-step.progress { border-color: var(--warning); background: var(--warning-soft); }
+    .flow-step.approved { border-color: var(--info); background: var(--info-soft); }
+    .flow-step.done { border-color: var(--success); background: var(--success-soft); }
+    .flow-step .label { font-family: Georgia, serif; font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+    .flow-step .who { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .flow-arrow { color: var(--muted); font-size: 1.3rem; }
+    .flow-arrow.mini { font-size: 1rem; }
+
+    /* SSS */
+    .faq { margin: 1.2rem 0; }
+    .faq-item {
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+    }
+    .faq-item .q {
+        font-family: Georgia, serif; font-weight: 700;
+        color: var(--ink); font-size: 1rem; margin-bottom: 6px;
+        display: grid; grid-template-columns: 20px 1fr; gap: 8px;
+    }
+    .faq-item .q::before {
+        content: "S"; color: var(--brand-red);
+        font-variant-numeric: tabular-nums;
+    }
+    .faq-item .a { color: var(--ink-mid); font-size: 0.94rem; margin: 0; }
+    .faq-item .a::before {
+        content: "C. ";
+        color: var(--navy); font-family: Georgia, serif; font-weight: 700;
+    }
+
+    /* Table (info) */
+    table.info-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+    table.info-table th { text-align: left; padding: 10px 12px; background: var(--border-soft); color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--border); }
+    table.info-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--ink-mid); }
+    table.info-table code { background: var(--border-soft); padding: 1px 6px; border-radius: 3px; font-family: "Courier New", Consolas, monospace; font-size: 0.85rem; color: var(--ink); }
+
+    /* Bilgi grid */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.2rem 0; }
+    .info-cell { border-left: 2px solid var(--brand-red); padding: 4px 0 4px 14px; }
+    .info-cell .label { text-transform: uppercase; font-size: 0.72rem; color: var(--brand-red); font-weight: 600; letter-spacing: 0.06em; }
+    .info-cell .value { font-family: Georgia, serif; font-size: 1rem; color: var(--ink); margin-top: 2px; }
+
+    /* Print */
+    @media print {
+        body { max-width: none; padding: 24px 28px; font-size: 10.5pt; }
+        section, .cover { page-break-inside: avoid; }
+        h2, h3 { page-break-after: avoid; }
+        figure, .mockup, .callout, .flow-diagram { page-break-inside: avoid; }
+        .cover { min-height: 92vh; page-break-after: always; }
+        section { padding: 20px 0 8px; page-break-before: auto; }
+        .mockup { box-shadow: none; }
+        a { color: inherit; text-decoration: none; }
+    }
+
+    /* Ekran genişliği kısıtı */
+    @media (max-width: 640px) {
+        body { padding: 24px 20px; font-size: 14px; }
+        .role-compare { grid-template-columns: 1fr; }
+        .info-grid { grid-template-columns: 1fr; }
+        .flow-row { grid-template-columns: 1fr; gap: 8px; }
+        .flow-arrow { transform: rotate(90deg); }
+        .cover-center h1 { font-size: 2rem; }
+    }
+</style>
+
+<!-- KAPAK -->
+<div class="cover">
+    <div class="cover-top">
+        <div class="cover-crest">TC</div>
+        <div class="cover-org">
+            <span class="top">T.C. Sağlık Bakanlığı</span>
+            <span class="bot">İstanbul Avrupa İl Ambulans Servisi Başhekimliği</span>
+        </div>
+    </div>
+    <div class="cover-center">
+        <span class="eyebrow">Kullanım Kılavuzu · AS.LS.05</span>
+        <h1>Araç Kontrol<br>Birimi</h1>
+        <div class="divider"></div>
+        <div class="subtitle">Ambulans kontrol formunun elektronik yönetimi</div>
+        <div class="roles">
+            <span class="role-tag">Merkez Personeli</span>
+            <span class="role-tag">Saha Personeli</span>
+            <span class="role-tag">Ekip · SP ve Sürücü</span>
+        </div>
+    </div>
+    <div class="cover-bottom">
+        <div class="meta">
+            <strong>Sürüm 1.0</strong>
+            <span>Temmuz 2026</span>
+        </div>
+        <div class="version">acilambulans.saglik.gov.tr</div>
+    </div>
+</div>
+
+<!-- İçindekiler -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow">Rehber</span>
+        <h2>İçindekiler</h2>
+    </div>
+    <ol class="toc-list">
+        <li><span class="num">01</span><span class="title">Genel Bakış ve Akış Modeli</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">02</span><span class="title">Rol Tanımları ve Yetkiler</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">03</span><span class="title">Merkez Personeli — Adım Adım Kullanım</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">04</span><span class="title">Cihaz Envanteri Yönetimi</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">05</span><span class="title">Saha Personeli — SP ve Sürücü</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">06</span><span class="title">Akış Diyagramı ve Durum Geçişleri</span><span class="page">·  ·  ·</span></li>
+        <li><span class="num">07</span><span class="title">Sık Sorulan Sorular</span><span class="page">·  ·  ·</span></li>
+    </ol>
+</section>
+
+<!-- Bölüm 01: Genel Bakış -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">01</span> Bölüm bir</span>
+        <h2>Genel Bakış</h2>
+    </div>
+    <p class="lede">Araç Kontrol Birimi, ambulans araçlarının tıbbi cihaz ve araç-gereç durumunu kâğıt yerine dijital olarak takip eder. Kontrol formu bir merkez personeli tarafından açılır, gerekiyorsa sahadaki ekibe gönderilir, ekip onayının ardından merkez tarafından tamamlanır.</p>
+
+    <h3>Sistem Neyi Değiştirdi?</h3>
+    <p>Eski akışta form kâğıt üstünde doldurulur, cihaz bilgileri her formda tekrar yazılırdı. Yeni sistem üç önemli değişiklik getirir:</p>
+
+    <div class="info-grid">
+        <div class="info-cell">
+            <div class="label">Envanter</div>
+            <div class="value">Cihaz bilgileri bir defa</div>
+            <p style="font-size: 0.86rem; margin-top: 4px;">Marka, seri no, kalibrasyon — envantere kaydedilir, form açıldığında otomatik gelir.</p>
+        </div>
+        <div class="info-cell">
+            <div class="label">İmza</div>
+            <div class="value">Oturum tabanlı onay</div>
+            <p style="font-size: 0.86rem; margin-top: 4px;">Elle imza yerine kullanıcının kimliği ve zaman damgası kayıt altına alınır.</p>
+        </div>
+        <div class="info-cell">
+            <div class="label">Ekip Onayı</div>
+            <div class="value">Çift kontrol</div>
+            <p style="font-size: 0.86rem; margin-top: 4px;">Devir akışlarında hem Sağlık Personeli hem Sürücü onayı zorunludur.</p>
+        </div>
+        <div class="info-cell">
+            <div class="label">Tarihçe</div>
+            <div class="value">Değişiklik izi</div>
+            <p style="font-size: 0.86rem; margin-top: 4px;">Ekibin form üzerinde yaptığı her değişiklik loglanır, merkez tarafından görülür.</p>
+        </div>
+    </div>
+
+    <h3>Üç Akış Türü</h3>
+    <p>Bir kontrol formu, aracın kimden kime devredildiğine göre üç akıştan birinde olur:</p>
+
+    <table class="info-table">
+        <tr>
+            <th style="width: 30%;">Akış</th>
+            <th>Ne Zaman</th>
+            <th>Ekip Onayı</th>
+        </tr>
+        <tr>
+            <td><strong>Merkez İçi Değişim</strong></td>
+            <td>Merkez personelleri arasında araç el değiştirir.</td>
+            <td>Gerekmez — merkez direkt tamamlar.</td>
+        </tr>
+        <tr>
+            <td><strong>Merkezden Ekibe</strong></td>
+            <td>Araç merkezden sahadaki ekibe teslim edilir.</td>
+            <td>Gerekli — SP ve Sürücü onaylar.</td>
+        </tr>
+        <tr>
+            <td><strong>Ekipten Merkeze</strong></td>
+            <td>Ekip aracı merkeze iade eder.</td>
+            <td>Gerekli — SP ve Sürücü onaylar.</td>
+        </tr>
+    </table>
+
+    <div class="callout">
+        <h4>Not</h4>
+        <p>Sistem, tarayıcı üzerinden çalışır. Tablet ve masaüstünden kullanılabilir. Saha personelinin göreceği ekranlar sadelik gözetilerek tam ekran tasarlanmıştır.</p>
+    </div>
+</section>
+
+<!-- Bölüm 02: Rol Tanımları -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">02</span> Bölüm iki</span>
+        <h2>Rol Tanımları ve Yetkiler</h2>
+    </div>
+    <p>Sistemde iki temel rol vardır. Portal112 üzerinden atanan yetkiler her ekranın görünürlüğünü belirler.</p>
+
+    <div class="role-compare">
+        <div class="role-card merkez">
+            <div class="role-header">
+                <h3>Merkez Personeli</h3>
+                <div class="sub">İdari birim, envanter yöneticisi</div>
+            </div>
+            <ul>
+                <li>Yeni kontrol formu açar</li>
+                <li>Cihaz envanterini yönetir</li>
+                <li>Form maddelerini doldurur</li>
+                <li>Ekibe form gönderir</li>
+                <li>Onaylı formu tamamlar</li>
+                <li>Formu geri çekebilir veya iptal edebilir</li>
+                <li>Tüm formları listeleyip inceleyebilir</li>
+            </ul>
+        </div>
+        <div class="role-card saha">
+            <div class="role-header">
+                <h3>Saha Personeli</h3>
+                <div class="sub">Ekip — Sağlık Personeli veya Sürücü</div>
+            </div>
+            <ul>
+                <li>Kendisine atanmış formları görür</li>
+                <li>Form üzerindeki durum bilgilerini değiştirebilir</li>
+                <li>Cihaz seçimini değiştiremez</li>
+                <li>Formu onaylar veya gerekçeyle reddeder</li>
+                <li>Tamamladığı formların geçmişini görür</li>
+                <li>Envanter, katalog vb. yönetim ekranlarına erişemez</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>Yetki Kodları</h3>
+    <p>Aşağıdaki yetkiler Portal112 üzerinden personele atanır. Merkez personelinin en az bir "AracKontrol" yetkisine sahip olması beklenir; ekip üyeleri için yetki gerekmez.</p>
+
+    <table class="info-table">
+        <tr>
+            <th>Kod</th>
+            <th>Kime Verilir</th>
+            <th>Ne Sağlar</th>
+        </tr>
+        <tr><td><code>AST.AracKontrol.FormDoldur</code></td><td>Merkez düzenleyicisi</td><td>Yeni form açma ve doldurma</td></tr>
+        <tr><td><code>AST.AracKontrol.EkipReview</code></td><td>Ekip amiri</td><td>Ekipteki formları görme (opsiyonel)</td></tr>
+        <tr><td><code>AST.AracKontrol.TumFormlar</code></td><td>Yönetim</td><td>Tüm formlar salt okunur listesi</td></tr>
+        <tr><td><code>AST.AracKontrol.MaddeYonetim</code></td><td>Katalog yöneticisi</td><td>Kontrol maddesi kataloğu düzenleme</td></tr>
+        <tr><td><code>AST.Envanter.Goruntule</code></td><td>Merkez</td><td>Cihaz envanteri okuma</td></tr>
+        <tr><td><code>AST.Envanter.Yonet</code></td><td>Envanter sorumlusu</td><td>Cihaz ekle, ata, çıkar</td></tr>
+    </table>
+</section>
+
+<!-- Bölüm 03: Merkez Personeli -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">03</span> Bölüm üç</span>
+        <h2>Merkez Personeli — Adım Adım</h2>
+    </div>
+    <p>Merkez personeli sisteme girdiğinde soldaki menüde "Araç Kontrol Birimi" başlığını görür. Ana Sayfa, form işlemleri, envanter — hepsi bu başlığın altındadır.</p>
+
+    <h3>Ana Sayfa</h3>
+    <p>Menüdeki <strong>Araç Kontrol Birimi → Ana Sayfa</strong> tıklandığında, durum sayıları ve son formlar özet halinde görünür.</p>
+
+    <figure>
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="brand">İSA Portal</div>
+                <div>Dev User</div>
+            </div>
+            <div class="mock-sidebar-row">
+                <div class="mock-sidebar">
+                    <div class="logo">Araç Servis Takip</div>
+                    <div class="group-label">Kontrol Birimi</div>
+                    <div class="item active">Ana Sayfa</div>
+                    <div class="item">Yeni Kontrol Formu</div>
+                    <div class="item">Açık Formlarım</div>
+                    <div class="item">Ekip / Tamamlama Bekleyenler</div>
+                    <div class="item">Tüm Formlar</div>
+                    <div class="item">Cihaz Envanteri</div>
+                    <div class="item">Araç Envanteri</div>
+                </div>
+                <div class="mockup-body" style="padding: 12px;">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px;">
+                        <div class="mock-card"><div class="mock-card-title">Bugün Açılan</div><div style="font-size: 1.5rem; font-weight: 700; color: #0d6efd;">7</div><div style="font-size: 0.72rem; color: #6B7280;">Son 7 gün: 42</div></div>
+                        <div class="mock-card"><div class="mock-card-title">Ekip İncelemede</div><div style="font-size: 1.5rem; font-weight: 700; color: #B8860B;">3</div><div style="font-size: 0.72rem; color: #6B7280;">Onaylı: 2</div></div>
+                        <div class="mock-card"><div class="mock-card-title">Taslak</div><div style="font-size: 1.5rem; font-weight: 700; color: #6B7280;">4</div></div>
+                        <div class="mock-card"><div class="mock-card-title">Bu Ay Tamamlanan</div><div style="font-size: 1.5rem; font-weight: 700; color: #198754;">48</div></div>
+                    </div>
+                    <div class="mock-card"><div class="mock-card-title">Son 10 Form</div>
+                        <table class="mock-table" style="margin-top: 6px;">
+                            <tr><th>Form No</th><th>Plaka</th><th>Durum</th></tr>
+                            <tr><td>2026-45</td><td><strong>34 BEP 917</strong></td><td><span class="mock-badge badge-tamamlandi">TAMAMLANDI</span></td></tr>
+                            <tr><td>2026-44</td><td><strong>34 ABC 123</strong></td><td><span class="mock-badge badge-onaylandi">EKİP ONAYLADI</span></td></tr>
+                            <tr><td>2026-43</td><td><strong>34 XYZ 458</strong></td><td><span class="mock-badge badge-inceleme">EKİP İNCELEMEDE</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <figcaption>Merkez ana sayfası — özet kartlar, envanter durumu ve son form listesi</figcaption>
+    </figure>
+
+    <h3>Yeni Form Açma</h3>
+    <ol class="steps">
+        <li>
+            <div>
+                <strong>Menüden "Yeni Kontrol Formu" seçilir.</strong>
+                <p>Adım adım plaka aranır ve seçilir. Sistem plakayı bulduğunda marka, model, istasyon otomatik dolar.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Aracın Asıl mı Yedek mi olduğu belirtilir.</strong>
+                <p>Formun hangi statüde açıldığını görsün diye rozetle gösterilir.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Akış türü seçilir.</strong>
+                <p>Üç seçenek: Merkez İçi Değişim, Merkezden Ekibe, Ekipten Merkeze.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>"Form Aç" tıklanır.</strong>
+                <p>Doldurma ekranına yönlendirilirsiniz. Form durumu <em>TASLAK</em>'tır.</p>
+            </div>
+        </li>
+    </ol>
+
+    <div class="callout tip">
+        <h4>Öneri</h4>
+        <p>Aynı araç için önceki bir tamamlanmış form varsa sistem bunu gösterir. "Önceki formdan kopyala" ile eski değerler yeni forma seed edilir.</p>
+    </div>
+
+    <h3>Formu Doldurma</h3>
+    <p>Doldurma ekranı sekmelidir. Her sekme bir madde kategorisi (Tıbbi Cihazlar, Araç-Gereç, Yedek Araç Eki). Her madde için "VAR/YOK" ve "SAĞLAM/ARIZALI" seçilir.</p>
+
+    <figure>
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="brand">← Ana Sayfa</div>
+                <div>Araç Kontrol Birimi</div>
+            </div>
+            <div class="mockup-body">
+                <div class="mock-card">
+                    <div class="mock-card-title">34 BEP 917 — MERCEDES SPRINTER</div>
+                    <div style="font-size: 0.75rem; color: #6B7280;">Form No: 2026-46 · <span class="mock-badge badge-taslak">TASLAK</span></div>
+                </div>
+                <div class="mock-card">
+                    <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                        <span class="mock-badge" style="background: #0d6efd; color: white;">MERKEZDEN EKİBE</span>
+                    </div>
+                    <div class="mock-tabs">
+                        <div class="mock-tab active"><span class="num">1</span> Tıbbi Cihazlar <span class="mock-badge badge-inceleme" style="margin-left: 4px;">12 / 24</span></div>
+                        <div class="mock-tab"><span class="num">2</span> Araç-Gereç <span class="mock-badge badge-taslak" style="margin-left: 4px;">0 / 18</span></div>
+                    </div>
+                    <table class="mock-table">
+                        <tr><th>Madde</th><th>Var</th><th>Sağlam</th><th>Envanter Cihazı</th></tr>
+                        <tr><td>Defibrilatör</td><td><span class="mock-btn mock-btn-success">VAR</span></td><td><span class="mock-btn mock-btn-success">SAĞLAM</span></td><td><div class="mock-chip"><span>✓ ZOLL X · <code>SN-2299</code></span><span class="mock-btn mock-btn-outline">Değiştir</span></div></td></tr>
+                        <tr><td>Aspiratör</td><td><span class="mock-btn mock-btn-success">VAR</span></td><td><span class="mock-btn mock-btn-warning">ARIZALI</span></td><td><div class="mock-chip"><span>✓ Weinmann · <code>ASP-118</code></span><span class="mock-btn mock-btn-outline">Kaldır</span></div></td></tr>
+                        <tr><td>Puls Oksimetre</td><td>—</td><td>—</td><td><div class="mock-chip mock-chip-empty"><span><strong>Cihaz atanmamış</strong></span><span><span class="mock-btn mock-btn-primary">Cihaz Seç</span> <span class="mock-btn mock-btn-outline">Yeni Ekle</span></span></div></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <figcaption>Form doldurma ekranı — sekmeli madde tablosu, envanter chip'leri</figcaption>
+    </figure>
+
+    <div class="callout warning">
+        <h4>Dikkat</h4>
+        <p>Cihaz alanları artık elle yazılmaz. Envanterden gelen chip görünür. Cihaz atanmamışsa "Cihaz Seç" (var olanlardan) veya "Yeni Ekle" (envantere yeni kayıt + atama) kullanılır.</p>
+    </div>
+
+    <h3>Ekip Ataması</h3>
+    <p><em>Merkezden Ekibe</em> veya <em>Ekipten Merkeze</em> akışında formu ekibe göndermeden önce Teslim Alan Sağlık Personeli ve Sürücü seçilir. Personel Bilgileri panelinde ilgili karta tıklayınca personel arama modalı açılır.</p>
+
+    <ol class="steps">
+        <li>
+            <div>
+                <strong>Personel Bilgileri panelinde "Teslim Alan Sağlık Personeli" kartına tıklayın.</strong>
+                <p>Kart sarı çerçeveli görünür — henüz atama yok.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Personel arama kutusuna TC veya ad/soyad yazın.</strong>
+                <p>Portal112 kullanıcı dizininden sonuç gelir. Uygun kişi tıklanır.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Aynı işlemi Teslim Alan Sürücü için tekrarlayın.</strong>
+                <p>Her iki atama tamamlanınca "Ekibe Gönder" butonu aktif olur.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>"Ekibe Gönder" tıklanır.</strong>
+                <p>Form durumu <em>EKİP İNCELEMEDE</em>'ye geçer. Seçilen SP ve Sürücü kendi ekranlarında formu görür.</p>
+            </div>
+        </li>
+    </ol>
+
+    <h3>Ekip Onayladıktan Sonra Formu Tamamlama</h3>
+    <p>Ekip onayı verdikten sonra form durumu <em>EKİP ONAYLADI</em>'ya geçer. Merkez menüsündeki <strong>"Ekip / Tamamlama Bekleyenler"</strong> listesinde yeşil satırla ve "Tamamla" butonuyla belirir.</p>
+
+    <ol class="steps">
+        <li>
+            <div>
+                <strong>Menüden "Ekip / Tamamlama Bekleyenler" tıklanır.</strong>
+                <p>Yeşil satır — ekip her iki üye tarafından da onayladı.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Yeşil "Tamamla" butonu ile formun üstüne gidin.</strong>
+                <p>Form açılır, ekip değişiklikleri sarı tabloda listelenir.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Ekip değişikliklerini inceleyin.</strong>
+                <p>VAR/YOK, SAĞLAM/ARIZALI, açıklama satır satır listelenir. Kim, ne zaman, eskisi neydi, yenisi ne.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>"Formu Tamamla" butonuna basın.</strong>
+                <p>Durum <em>TAMAMLANDI</em>'ya geçer. Teslim Eden Personel olarak sizin adınız ve tamamlanma tarihi kayıt altına alınır.</p>
+            </div>
+        </li>
+    </ol>
+
+    <div class="callout danger">
+        <h4>Önemli</h4>
+        <p>Ekip onayı gelmeden devir akışlarındaki formlar tamamlanamaz. Bu kural veritabanı seviyesinde zorlanır — sistem "Ekip Onay Eksik" hatası döner.</p>
+    </div>
+
+    <h3>Geri Çekme, İptal ve Ret</h3>
+    <p>Formun akışı beklenmedik şekilde takıldıysa üç geri alma yolu vardır:</p>
+
+    <table class="info-table">
+        <tr>
+            <th>Eylem</th>
+            <th>Ne Zaman</th>
+            <th>Sonuç</th>
+        </tr>
+        <tr>
+            <td><strong>Geri Çek</strong></td>
+            <td>Form ekibe gönderildi ama yanlış ekibe. Ekip henüz onaylamadı.</td>
+            <td>Form <em>TASLAK</em>'a döner. Ekip atamaları temizlenir.</td>
+        </tr>
+        <tr>
+            <td><strong>İptal</strong></td>
+            <td>Form yanlış açıldı, gereksiz.</td>
+            <td>Form <em>İPTAL</em>'e alınır. Gerekçe zorunlu.</td>
+        </tr>
+        <tr>
+            <td><strong>Reddedildi</strong></td>
+            <td>Ekip formda hata bulup reddetti (merkez tarafından değil, ekip tarafından yapılır).</td>
+            <td>Form <em>TASLAK</em>'a döner. Merkez üstte kırmızı uyarıda ret gerekçesini görür.</td>
+        </tr>
+    </table>
+</section>
+
+<!-- Bölüm 04: Envanter -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">04</span> Bölüm dört</span>
+        <h2>Cihaz Envanteri Yönetimi</h2>
+    </div>
+    <p>Envanter, aracın üstündeki her fiziksel tıbbi cihazın tekil kaydını tutar. Marka, seri no, kalibrasyon tarihi, o an hangi araçta veya depoda olduğu — hepsi tek yerden yönetilir.</p>
+
+    <h3>Bir Cihaz Nerede Olabilir?</h3>
+    <table class="info-table">
+        <tr>
+            <th>Durum</th>
+            <th>Anlamı</th>
+        </tr>
+        <tr><td><strong>ARAÇTA</strong></td><td>Belirli bir araca atanmış, aktif kullanımda.</td></tr>
+        <tr><td><strong>DEPODA</strong></td><td>Herhangi bir araca bağlı değil, depoda bekliyor.</td></tr>
+        <tr><td><strong>SERVİSTE</strong></td><td>Bakım veya kalibrasyona gönderildi.</td></tr>
+        <tr><td><strong>HURDA</strong></td><td>Kullanım dışı bırakıldı, envanterde arşiv olarak kalır.</td></tr>
+    </table>
+
+    <div class="callout">
+        <h4>Tek Cihaz Kuralı</h4>
+        <p>Bir araçta aynı madde tipinden yalnızca bir <em>ARAÇTA</em> cihaz olabilir. Örneğin bir ambulansta iki defibrilatör atanamaz. Sistem bu kuralı zorlar.</p>
+    </div>
+
+    <h3>Cihaz Ekleme ve Atama Yolları</h3>
+    <p>İki ayrı sayfadan cihaz eklenebilir: <strong>Cihaz Envanteri</strong> (envantere direkt kayıt) ve <strong>Doldur ekranı</strong> (form doldururken kısa yol).</p>
+
+    <ol class="steps">
+        <li>
+            <div>
+                <strong>Yeni cihaz — envantere direkt:</strong>
+                <p>Menüden Cihaz Envanteri → "Yeni Cihaz". Marka, seri no, kalibrasyon tarihi ve başlangıç durumu (DEPODA / ARACDA) girilir.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Yeni cihaz — form doldururken:</strong>
+                <p>Doldur ekranında ilgili maddede "Yeni Ekle" tıklanır. Cihaz envantere yazılır, aynı transaction'da bu araca atanır.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Var olan cihazı seçme:</strong>
+                <p>Doldur ekranında "Cihaz Seç" ile depoda veya başka araçta olan cihazlar listelenir. Başka araçtaki bir cihaz seçilirse sistem uyarır; onay verildiğinde cihaz eski araçtan çıkarılıp bu araca atanır. Değişiklik cihaz geçmişine ve araç geçmişine kaydedilir.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Cihazı formdan kaldırma:</strong>
+                <p>Chip'in yanındaki "Kaldır" butonu → yeni durum seçilir (DEPODA / SERVİSTE / HURDA). Cihaz araçtan çıkar, form-madde snapshot'ı temizlenir, geçmişe kayıt düşer.</p>
+            </div>
+        </li>
+    </ol>
+
+    <h3>Araç Envanter Sayfası</h3>
+    <p>Menüdeki <strong>Araç Envanteri</strong>, plakayı temel alan bakış açısıdır. Her araç için doluluk oranı, eksik slotlar ve kalibrasyon uyarıları görünür.</p>
+
+    <figure>
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="brand">← Ana Sayfa</div>
+                <div>Araç Envanteri</div>
+            </div>
+            <div class="mockup-body" style="padding: 14px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="mock-card">
+                        <div class="mock-card-title">34 BEP 917 <span style="font-weight: 400; color: #6B7280;">MERCEDES</span></div>
+                        <div style="font-size: 0.72rem; color: #6B7280; margin-bottom: 6px;">Beyoğlu İstasyonu</div>
+                        <div style="font-size: 0.72rem; margin-bottom: 3px;">Cihaz Dolulu: <strong>22 / 24</strong></div>
+                        <div style="height: 7px; background: #E5E7EB; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 92%; height: 100%; background: #198754;"></div>
+                        </div>
+                        <div style="font-size: 0.72rem; color: #B8860B; margin-top: 6px;">⚠ Yakında 2 kalibrasyon</div>
+                    </div>
+                    <div class="mock-card">
+                        <div class="mock-card-title">34 ABC 123 <span style="font-weight: 400; color: #6B7280;">FORD</span></div>
+                        <div style="font-size: 0.72rem; color: #6B7280; margin-bottom: 6px;">Kadıköy İstasyonu</div>
+                        <div style="font-size: 0.72rem; margin-bottom: 3px;">Cihaz Dolulu: <strong>18 / 24</strong></div>
+                        <div style="height: 7px; background: #E5E7EB; border-radius: 4px; overflow: hidden;">
+                            <div style="width: 75%; height: 100%; background: #ffc107;"></div>
+                        </div>
+                        <div style="font-size: 0.72rem; color: #dc3545; margin-top: 6px;">⚠ 6 slot eksik</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <figcaption>Araç Envanteri — her araç için doluluk yüzdesi ve kalibrasyon uyarıları</figcaption>
+    </figure>
+</section>
+
+<!-- Bölüm 05: Saha Personeli -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">05</span> Bölüm beş</span>
+        <h2>Saha Personeli — SP ve Sürücü</h2>
+    </div>
+    <p>Ekipte görev alan Sağlık Personeli ve Sürücü, sistemin sadeleştirilmiş bir kesitini kullanır. Sidebar ve karmaşık menü yoktur; iki büyük kart ve bir form ekranı vardır.</p>
+
+    <h3>Ana Sayfa</h3>
+    <p>Portala giriş yapan bir saha personeli, "Araç Kontrol Birimi" bölümüne tıkladığında iki kartlı sade bir ekran görür.</p>
+
+    <figure>
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="brand"><span class="back-btn">🏠 Ana Sayfa</span> Araç Kontrol Birimi</div>
+                <div>👤 Ahmet YILMAZ</div>
+            </div>
+            <div class="mockup-body" style="padding: 20px;">
+                <div style="font-family: Georgia, serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;">Araç Kontrol Birimi</div>
+                <div style="font-size: 0.75rem; color: #6B7280; margin-bottom: 14px;">Size atanmış formları görün, inceleyin ve onaylayın.</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="mock-card" style="border-left: 4px solid #ffc107;">
+                        <div style="font-size: 1.4rem; color: #ffc107;">🔔</div>
+                        <div class="mock-card-title" style="margin-top: 4px;">Onay Bekleyen Formlarım</div>
+                        <div style="font-size: 0.72rem; color: #6B7280;">Size Sağlık Personeli olarak atanmış, henüz onaylamadığınız formlar.</div>
+                        <div style="text-align: right; font-size: 1.6rem; font-weight: 700; color: #B8860B; margin-top: 4px;">2</div>
+                    </div>
+                    <div class="mock-card" style="border-left: 4px solid #198754;">
+                        <div style="font-size: 1.4rem; color: #198754;">✓</div>
+                        <div class="mock-card-title" style="margin-top: 4px;">Tamamladığım Formlar</div>
+                        <div style="font-size: 0.72rem; color: #6B7280;">Ekip olarak onayladığınız, tamamlanmış geçmiş formlar.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <figcaption>Saha personeli ana ekranı — sade, tam ekran, tablet uyumlu</figcaption>
+    </figure>
+
+    <h3>Onay Bekleyen Formu İnceleme</h3>
+    <ol class="steps">
+        <li>
+            <div>
+                <strong>"Onay Bekleyen Formlarım" kartına tıklayın.</strong>
+                <p>Bir liste açılır — her satır bir formdur. Rolünüz (SP veya Sürücü) badge olarak yazar.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Formu açmak için satıra tıklayın.</strong>
+                <p>Merkez personelinin doldurduğu form açılır. Cihaz seçimleri gri, dokunulmaz; VAR/YOK ve SAĞLAM/ARIZALI butonları açık.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Kontrolü yapın, gerekli değişiklikleri yapın.</strong>
+                <p>Bir cihaz aslında sağlam değilse SAĞLAM'ı ARIZALI olarak değiştirebilir, teslim durumu belirtebilir, açıklama ekleyebilirsiniz. Her değişiklik anlık olarak kaydedilir.</p>
+            </div>
+        </li>
+        <li>
+            <div>
+                <strong>Alt kısımdaki "Onayla" veya "Reddet" butonuyla kararınızı verin.</strong>
+                <p>Reddet için gerekçe zorunlu. Onayladığınızda form ekibin diğer üyesinin onayını beklemeye alınır. İki onay da tamamlanınca form merkez tamamlamasına hazır olur.</p>
+            </div>
+        </li>
+    </ol>
+
+    <div class="callout">
+        <h4>Neyi Değiştirebilirsiniz</h4>
+        <p><strong>Evet:</strong> VAR/YOK, SAĞLAM/ARIZALI, Teslim Durumu, Açıklama. <br><strong>Hayır:</strong> Cihaz seçimi (marka, seri no), kime ait olduğu, formun sayfa sıralaması.</p>
+    </div>
+
+    <h3>Ekip Değişiklikleri Nasıl Görünür?</h3>
+    <p>Yaptığınız her değişiklik otomatik olarak kayıt altına alınır. Formu tamamlayacak merkez personeli sayfayı açtığında, üstte sarı bir tabloda tam olarak neyi değiştirdiğinizi görür — eski değer, yeni değer, ne zaman, kim tarafından.</p>
+
+    <figure>
+        <div class="mockup">
+            <div class="mockup-header">
+                <div class="brand">Ekip Değişiklikleri</div>
+                <div>Form 2026-44</div>
+            </div>
+            <div class="mockup-body" style="padding: 12px;">
+                <div class="mock-card">
+                    <div class="mock-card-title" style="color: #B8860B;">⚡ Ekip Değişiklikleri <span class="mock-badge badge-inceleme">3</span></div>
+                    <table class="mock-table" style="margin-top: 6px;">
+                        <tr><th>Tarih</th><th>Kim</th><th>Madde</th><th>Eski</th><th>Yeni</th></tr>
+                        <tr><td>10.07 · 14:32</td><td>A. YILMAZ</td><td>Defibrilatör · Sağlam/Arızalı</td><td><span class="mock-badge badge-taslak">SAĞLAM</span></td><td><span class="mock-badge badge-inceleme">ARIZALI</span></td></tr>
+                        <tr><td>10.07 · 14:33</td><td>A. YILMAZ</td><td>Defibrilatör · Açıklama</td><td>—</td><td><span class="mock-badge badge-inceleme">Ekran çatlağı var</span></td></tr>
+                        <tr><td>10.07 · 14:35</td><td>M. KAYA</td><td>Aspiratör · Teslim Durumu</td><td>—</td><td><span class="mock-badge badge-tamamlandi">SAĞLAM</span></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <figcaption>Merkez, Doldur ekranını açtığında bu tabloyu üstte görür</figcaption>
+    </figure>
+
+    <h3>İki Rolü Aynı Anda Taşımak</h3>
+    <p>Nadir de olsa aynı kullanıcı hem SP hem Sürücü olarak atanmış olabilir. Bu durumda "Onayla" butonu iki kez görünür — önce bir rolde onaylanır (örn. "Onayla — SP olarak"), sonra kalan rolde tekrar onaylanır.</p>
+</section>
+
+<!-- Bölüm 06: Akış Diyagramı -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">06</span> Bölüm altı</span>
+        <h2>Akış Diyagramı ve Durum Geçişleri</h2>
+    </div>
+    <p>Her form dört durumdan birinde bulunur. Aşağıdaki iki diyagram, iki farklı akış tipinde form durumunun hangi eylemle nasıl değiştiğini gösterir.</p>
+
+    <h3>Merkez İçi Değişim</h3>
+    <div class="flow-diagram">
+        <div class="flow-row">
+            <div class="flow-step start"><div class="label">TASLAK</div><div class="who">Merkez formu açar</div></div>
+            <div class="flow-arrow">→</div>
+            <div></div>
+            <div class="flow-arrow">→</div>
+            <div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step done"><div class="label">TAMAMLANDI</div><div class="who">Merkez tamamlar</div></div>
+        </div>
+        <p style="text-align: center; font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 0;">Ekip aşaması yoktur. Formu doldurup direkt "Formu Tamamla" tıklanır.</p>
+    </div>
+
+    <h3>Merkezden Ekibe / Ekipten Merkeze</h3>
+    <div class="flow-diagram">
+        <div class="flow-row">
+            <div class="flow-step start"><div class="label">TASLAK</div><div class="who">Merkez açar<br>ve doldurur</div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step progress"><div class="label">EKİP İNCELEMEDE</div><div class="who">SP + Sürücü<br>onay bekliyor</div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step approved"><div class="label">EKİP ONAYLADI</div><div class="who">Merkez tamamlama<br>bekleniyor</div></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step done"><div class="label">TAMAMLANDI</div><div class="who">Kilitli, arşive alındı</div></div>
+        </div>
+        <p style="text-align: center; font-size: 0.85rem; color: var(--muted); font-style: italic; margin: 8px 0 0;">Ekip reddederse form TASLAK'a döner (kırmızı ok geriye). Merkez "Geri Çek" ile de TASLAK'a çekebilir.</p>
+    </div>
+
+    <h3>Kim Ne Zaman Yapabilir?</h3>
+    <table class="info-table">
+        <tr>
+            <th>Durum</th>
+            <th>Merkez Yapabileceği</th>
+            <th>Ekip Yapabileceği</th>
+        </tr>
+        <tr>
+            <td><strong>TASLAK</strong></td>
+            <td>Doldur, düzenle, ekibe gönder, iptal et</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td><strong>EKİP İNCELEMEDE</strong></td>
+            <td>Sadece görüntüle, geri çek</td>
+            <td>Butonları düzenle, onayla, reddet</td>
+        </tr>
+        <tr>
+            <td><strong>EKİP ONAYLADI</strong></td>
+            <td>Formu Tamamla</td>
+            <td>Salt okunur</td>
+        </tr>
+        <tr>
+            <td><strong>TAMAMLANDI</strong></td>
+            <td>PDF/Excel indir</td>
+            <td>PDF/Excel indir</td>
+        </tr>
+    </table>
+</section>
+
+<!-- Bölüm 07: SSS -->
+<section>
+    <div class="section-head">
+        <span class="eyebrow"><span class="section-num">07</span> Bölüm yedi</span>
+        <h2>Sık Sorulan Sorular</h2>
+    </div>
+
+    <div class="faq">
+        <div class="faq-item">
+            <div class="q">Sisteme nasıl giriş yaparım?</div>
+            <p class="a">Portal112 üzerinden ana giriş yapılır. Araç Servis Takip uygulaması, sizi otomatik olarak tanır — ayrı bir kullanıcı adı/parola girilmez. Yetkileriniz de aynı Portal112 üzerinden atanmıştır.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">"Cihaz Ekle" butonuna basınca hata alıyorum — "Bu tipte cihaz zaten tanımlanmış" diyor.</div>
+            <p class="a">Aynı seri numarasına sahip bir cihaz envanterde zaten kayıtlı. Yeni ekleme yerine "Cihaz Seç" ile mevcut olanlardan biri seçilmelidir. Var olan cihaz başka bir araçtaysa sistem sizi uyaracak, onayınızla o araçtan çıkarılıp bu araca atanacak.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">Ekibe gönderdiğim form yanlış plakaya açılmış. Ne yapabilirim?</div>
+            <p class="a">Ekip henüz onaylamadıysa, formun altındaki "Geri Çek" butonuna basın. Form TASLAK'a döner, düzeltebilirsiniz. Ekip onayladıktan sonra sadece iptal edip yeni form açmak gerekir.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">Onay bekleyen formlar listesinde bir form görünmüyor ama bana atandığını biliyorum.</div>
+            <p class="a">Merkez, formu size atadığı halde henüz "Ekibe Gönder" butonuna basmamış olabilir. Form TASLAK'ta olduğu sürece listelenmez. Ekibe gönderildiği anda listeniz otomatik güncellenir.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">Kilometre girdim ama araçta düşük kilometre uyarısı aldım.</div>
+            <p class="a">Sistem, girilen kilometrenin aracın son kayıtlı kilometresinden düşük olmasına izin vermez. Bu bir veri tutarlılığı önlemidir. Eğer gerçekten aracın kilometresi geriye gitti (motor değişimi vb.) yazılım destek ekibi ile iletişime geçin — özel işlem gerekir.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">Formu PDF olarak indirebilir miyim?</div>
+            <p class="a">Evet. Doldur ekranının alt aksiyon çubuğunda "PDF İndir" ve "Excel İndir" butonları bulunur. Form her durumdayken (TASLAK dahil) indirilebilir. Tamamlanmış formlarda personel bilgileri ve ekip onay tarihleri de görünür.</p>
+        </div>
+        <div class="faq-item">
+            <div class="q">Yanlışlıkla bir cihazı formdan kaldırdım. Nasıl geri alırım?</div>
+            <p class="a">Kaldırma işlemi çevrilebilir — cihaz DEPODA duruma geçtiği için, aynı maddede "Cihaz Seç" tıklayıp o cihazı tekrar seçin. Sistem depodaki cihazı bu araca yeniden atar. Bütün hareketler cihaz geçmişinde görünür.</p>
+        </div>
+    </div>
+</section>
+
+<footer style="padding: 40px 0 20px; border-top: 1px solid var(--border-soft); text-align: center;">
+    <p style="font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 0.9rem; margin: 0 0 8px;">
+        · · ·
+    </p>
+    <p style="font-family: Georgia, serif; color: var(--muted); font-size: 0.82rem; margin: 0;">
+        AS.LS.05 · Kullanım Kılavuzu · Sürüm 1.0 · Temmuz 2026 · T.C. Sağlık Bakanlığı
+    </p>
+</footer>
+
+<script>
+    // Theme toggle: Ctrl/Cmd + Shift + D
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'D' && (e.ctrlKey || e.metaKey) && e.shiftKey) {
+            var root = document.documentElement;
+            var current = root.getAttribute('data-theme');
+            root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+        }
+    });
+</script>
+</body>
+</html>
